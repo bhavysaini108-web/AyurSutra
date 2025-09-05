@@ -31,10 +31,10 @@ export default function Scheduling() {
         <div className="flex justify-between items-center mb-8">
           <div>
             <h1 className="text-3xl font-bold text-foreground" data-testid="scheduling-title">
-              Session Scheduling
+              My Appointments
             </h1>
             <p className="text-muted-foreground mt-2">
-              Manage therapy sessions and appointments
+              Book, view, and manage your Panchakarma therapy sessions
             </p>
           </div>
           <Button 
@@ -42,7 +42,7 @@ export default function Scheduling() {
             data-testid="button-new-session"
           >
             <Plus className="w-4 h-4 mr-2" />
-            New Session
+            Book Appointment
           </Button>
         </div>
 

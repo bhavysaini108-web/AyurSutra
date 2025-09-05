@@ -5,8 +5,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "@/pages/dashboard";
 import Scheduling from "@/pages/scheduling";
-import Patients from "@/pages/patients";
-import Reports from "@/pages/reports";
+import Progress from "@/pages/progress";
+import Profile from "@/pages/profile";
+import Support from "@/pages/support";
 import NotFound from "@/pages/not-found";
 import Header from "@/components/layout/header";
 
@@ -18,8 +19,9 @@ function Router() {
         <Route path="/" component={Dashboard} />
         <Route path="/dashboard" component={Dashboard} />
         <Route path="/scheduling" component={Scheduling} />
-        <Route path="/patients" component={Patients} />
-        <Route path="/reports" component={Reports} />
+        <Route path="/progress" component={Progress} />
+        <Route path="/profile" component={Profile} />
+        <Route path="/support" component={Support} />
         <Route component={NotFound} />
       </Switch>
       

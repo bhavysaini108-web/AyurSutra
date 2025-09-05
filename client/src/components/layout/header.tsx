@@ -11,10 +11,11 @@ export default function Header() {
   });
 
   const navigation = [
-    { name: "Dashboard", href: "/", active: location === "/" || location === "/dashboard" },
-    { name: "Scheduling", href: "/scheduling", active: location === "/scheduling" },
-    { name: "Patients", href: "/patients", active: location === "/patients" },
-    { name: "Reports", href: "/reports", active: location === "/reports" },
+    { name: "My Dashboard", href: "/", active: location === "/" || location === "/dashboard" },
+    { name: "My Appointments", href: "/scheduling", active: location === "/scheduling" },
+    { name: "My Progress", href: "/progress", active: location === "/progress" },
+    { name: "My Profile", href: "/profile", active: location === "/profile" },
+    { name: "Help & Support", href: "/support", active: location === "/support" },
   ];
 
   return (
@@ -36,16 +37,16 @@ export default function Header() {
           <nav className="hidden md:flex space-x-8">
             {navigation.map((item) => (
               <Link key={item.name} href={item.href}>
-                <a
+                <span
                   className={
                     item.active
-                      ? "text-primary font-medium border-b-2 border-primary pb-1"
-                      : "text-muted-foreground hover:text-foreground transition-colors"
+                      ? "text-primary font-medium border-b-2 border-primary pb-1 cursor-pointer"
+                      : "text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   }
                   data-testid={`nav-${item.name.toLowerCase()}`}
                 >
                   {item.name}
-                </a>
+                </span>
               </Link>
             ))}
           </nav>

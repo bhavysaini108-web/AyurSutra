@@ -1,0 +1,39 @@
+Changes to Implement
+Default Landing Page
+Set the default landing experience to the patient dashboard, showing patient-specific information such as upcoming Panchakarma appointments, recent therapy history, and personal recovery milestones.
+
+Navigation and Interface
+Prioritize navigation for patients: make therapy scheduling, symptom reporting, and feedback forms immediately accessible and visually prominent.
+
+Move clinician-specific or admin features (session setup, patient management tools) to a secondary menu or hide unless accessed by authenticated staff roles.
+
+Therapy Scheduling
+Allow patients to view, book, reschedule, and cancel their own appointments directly, with guidance about available therapies and professionals.
+
+Provide clear info about each step, including necessary pre-/post-precautions tailored to the session type chosen by patients.
+
+Notifications & Alerts
+Set up automated alerts/reminders about upcoming sessions and required precautions for the patient’s individual schedule.
+
+Enable patients to customize how they receive notifications (via app, SMS, or email) within their own profile settings.
+
+Health Tracking & Feedback
+As default, present visual tracking (progress bars, graphs) for patients to see their own health improvements and milestones based on therapy feedback they provided.
+
+After each session, show the feedback/symptom form so patients can easily report and review their own healing journey.
+
+Profile & Records
+Present patient details, therapy history, and documentation access first, with easy options to update contact information or preferences.
+
+Ensure privacy and compliance, describing how personal health data is processed and used on the platform (important for trust).
+
+Support & Help
+Display help resources, SIH contact information, and frequently asked questions, all tailored to patient queries and issues, as part of the main navigation.
+
+UX & Accessibility
+Maintain a user-friendly layout with simple actions, large text, easy-read notifications, and accessibility options for diverse patient groups (text size, color contrast, etc.).
+
+Ensure mobile responsiveness and option for language preference, so patients of varied backgrounds can use the portal smoothly.
+
+These changes guarantee the portal is patient-first in every aspect. No further instructions are needed; the agent should adjust features, navigation, and information hierarchy so the website fully reflects a patient perspective by default while retaining all core requirements for SIH2025 and Panchakarma session management.
+

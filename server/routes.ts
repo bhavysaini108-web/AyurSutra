@@ -41,6 +41,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get patients with progress
+  app.get("/api/patients/with-progress", async (req, res) => {
+    try {
+      const patients = await storage.getPatientsWithProgress();
+      res.json(patients);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch patients with progress" });
+    }
+  });
+
   app.post("/api/patients", async (req, res) => {
     try {
       const validatedData = insertPatientSchema.parse(req.body);
@@ -51,16 +61,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid patient data", errors: error.errors });
       }
       res.status(500).json({ message: "Failed to create patient" });
-    }
-  });
-
-  // Get patients with progress
-  app.get("/api/patients/with-progress", async (req, res) => {
-    try {
-      const patients = await storage.getPatientsWithProgress();
-      res.json(patients);
-    } catch (error) {
-      res.status(500).json({ message: "Failed to fetch patients with progress" });
     }
   });
 
@@ -218,6 +218,77 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(stats);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch session stats" });
+    }
+  });
+
+  // Patient-specific routes
+  app.get("/api/patient/:patientId/sessions", async (req, res) => {
+    try {
+      const sessions = await storage.getSessionsByPatient(req.params.patientId);
+      res.json(sessions);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch patient sessions" });
+    }
+  });
+
+  app.get("/api/patient/:patientId/upcoming-sessions", async (req, res) => {
+    try {
+      const sessions = await storage.getSessionsByPatient(req.params.patientId);
+      const upcomingSessions = sessions.filter(session => 
+        new Date(session.scheduledDate) > new Date() && 
+        session.status !== 'cancelled'
+      );
+      res.json(upcomingSessions);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch upcoming sessions" });
+    }
+  });
+
+  app.get("/api/patient/:patientId/treatment-plans", async (req, res) => {
+    try {
+      const plans = await storage.getTreatmentPlansByPatient(req.params.patientId);
+      res.json(plans);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch treatment plans" });
+    }
+  });
+
+  app.get("/api/patient/:patientId/progress", async (req, res) => {
+    try {
+      const patient = await storage.getPatient(req.params.patientId);
+      if (!patient) {
+        return res.status(404).json({ message: "Patient not found" });
+      }
+      
+      const plans = await storage.getTreatmentPlansByPatient(req.params.patientId);
+      const activePlan = plans.find(plan => plan.isActive);
+      
+      const progressData = {
+        patient,
+        activeTreatmentPlan: activePlan,
+        completionPercentage: activePlan 
+          ? Math.round((activePlan.completedSessions / activePlan.totalSessions) * 100)
+          : 0
+      };
+      
+      res.json(progressData);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch patient progress" });
+    }
+  });
+
+  // Get current patient (simulating logged-in patient)
+  app.get("/api/current-patient", async (req, res) => {
+    try {
+      const patients = await storage.getPatients();
+      // For demo purposes, return the first patient as "current patient"
+      const currentPatient = patients[0];
+      if (!currentPatient) {
+        return res.status(404).json({ message: "No patients found" });
+      }
+      res.json(currentPatient);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch current patient" });
     }
   });
 

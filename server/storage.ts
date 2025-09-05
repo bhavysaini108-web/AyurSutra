@@ -161,6 +161,123 @@ export class MemStorage implements IStorage {
       }
     ];
     patients.forEach(patient => this.patients.set(patient.id, patient));
+
+    // Create treatment plans for patients
+    const treatmentPlans: TreatmentPlan[] = [
+      {
+        id: randomUUID(),
+        patientId: patients[0].id, // Rajesh Kumar
+        name: "Complete Panchakarma Detox Program",
+        description: "7-week comprehensive detoxification program",
+        totalSessions: 14,
+        completedSessions: 9,
+        startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000), // 30 days ago
+        endDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), // 14 days from now
+        isActive: true
+      },
+      {
+        id: randomUUID(),
+        patientId: patients[1].id, // Meera Patel
+        name: "Stress Relief Therapy Package",
+        description: "5-week stress management with Shirodhara",
+        totalSessions: 10,
+        completedSessions: 7,
+        startDate: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000), // 21 days ago
+        endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days from now
+        isActive: true
+      },
+      {
+        id: randomUUID(),
+        patientId: patients[2].id, // Anita Singh
+        name: "Arthritis Management Program",
+        description: "8-week joint health improvement program",
+        totalSessions: 16,
+        completedSessions: 12,
+        startDate: new Date(Date.now() - 42 * 24 * 60 * 60 * 1000), // 42 days ago
+        endDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), // 14 days from now
+        isActive: true
+      }
+    ];
+    treatmentPlans.forEach(plan => this.treatmentPlans.set(plan.id, plan));
+
+    // Create upcoming sessions for patients
+    const upcomingSessions: Session[] = [
+      {
+        id: randomUUID(),
+        patientId: patients[0].id,
+        therapyTypeId: therapyTypes[0].id, // Abhyanga
+        practitionerId: defaultUser.id,
+        scheduledDate: new Date(Date.now() + 24 * 60 * 60 * 1000), // tomorrow
+        duration: 60,
+        status: "confirmed",
+        notes: null,
+        specialInstructions: "Continue prescribed diet before session",
+        createdAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        patientId: patients[0].id,
+        therapyTypeId: therapyTypes[1].id, // Shirodhara
+        practitionerId: defaultUser.id,
+        scheduledDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000), // 3 days from now
+        duration: 45,
+        status: "scheduled",
+        notes: null,
+        specialInstructions: "Avoid heavy meals 2 hours before treatment",
+        createdAt: new Date()
+      },
+      {
+        id: randomUUID(),
+        patientId: patients[1].id,
+        therapyTypeId: therapyTypes[1].id, // Shirodhara
+        practitionerId: defaultUser.id,
+        scheduledDate: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000), // day after tomorrow
+        duration: 45,
+        status: "confirmed",
+        notes: null,
+        specialInstructions: "Avoid washing hair 24 hours after treatment",
+        createdAt: new Date()
+      }
+    ];
+    upcomingSessions.forEach(session => this.sessions.set(session.id, session));
+
+    // Create sample feedback
+    const sampleFeedbacks: Feedback[] = [
+      {
+        id: randomUUID(),
+        sessionId: randomUUID(), // Previous session
+        patientId: patients[0].id,
+        rating: 5,
+        comment: "Feeling much more energetic and relaxed after the Abhyanga massage. The oil treatment was very soothing.",
+        mood: "improved",
+        symptoms: "Reduced back pain, better sleep quality",
+        sideEffects: null,
+        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
+      },
+      {
+        id: randomUUID(),
+        sessionId: randomUUID(),
+        patientId: patients[1].id,
+        rating: 4,
+        comment: "The Shirodhara treatment was very calming. I felt less anxious afterwards.",
+        mood: "improved",
+        symptoms: "Decreased anxiety levels, improved mental clarity",
+        sideEffects: "Slight drowsiness for 2 hours",
+        createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000)
+      },
+      {
+        id: randomUUID(),
+        sessionId: randomUUID(),
+        patientId: patients[2].id,
+        rating: 5,
+        comment: "Significant improvement in joint mobility. Very satisfied with the treatment progress.",
+        mood: "improved",
+        symptoms: "Better joint movement, reduced morning stiffness",
+        sideEffects: null,
+        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000)
+      }
+    ];
+    sampleFeedbacks.forEach(feedback => this.feedbacks.set(feedback.id, feedback));
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -172,7 +289,11 @@ export class MemStorage implements IStorage {
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const user: User = { ...insertUser, id: randomUUID() };
+    const user: User = { 
+      ...insertUser, 
+      id: randomUUID(),
+      specialization: insertUser.specialization ?? null
+    };
     this.users.set(user.id, user);
     return user;
   }
@@ -189,7 +310,9 @@ export class MemStorage implements IStorage {
     const patient: Patient = { 
       ...insertPatient, 
       id: randomUUID(),
-      createdAt: new Date()
+      createdAt: new Date(),
+      medicalHistory: insertPatient.medicalHistory ?? null,
+      emergencyContact: insertPatient.emergencyContact ?? null
     };
     this.patients.set(patient.id, patient);
     return patient;
@@ -209,7 +332,11 @@ export class MemStorage implements IStorage {
   }
 
   async createTherapyType(insertTherapyType: InsertTherapyType): Promise<TherapyType> {
-    const therapyType: TherapyType = { ...insertTherapyType, id: randomUUID() };
+    const therapyType: TherapyType = { 
+      ...insertTherapyType, 
+      id: randomUUID(),
+      instructions: insertTherapyType.instructions ?? null
+    };
     this.therapyTypes.set(therapyType.id, therapyType);
     return therapyType;
   }
@@ -238,7 +365,10 @@ export class MemStorage implements IStorage {
     const session: Session = { 
       ...insertSession, 
       id: randomUUID(),
-      createdAt: new Date()
+      createdAt: new Date(),
+      status: insertSession.status ?? "scheduled",
+      notes: insertSession.notes ?? null,
+      specialInstructions: insertSession.specialInstructions ?? null
     };
     this.sessions.set(session.id, session);
     return session;
@@ -282,7 +412,14 @@ export class MemStorage implements IStorage {
   }
 
   async createTreatmentPlan(insertPlan: InsertTreatmentPlan): Promise<TreatmentPlan> {
-    const plan: TreatmentPlan = { ...insertPlan, id: randomUUID() };
+    const plan: TreatmentPlan = { 
+      ...insertPlan, 
+      id: randomUUID(),
+      description: insertPlan.description ?? null,
+      completedSessions: insertPlan.completedSessions ?? 0,
+      endDate: insertPlan.endDate ?? null,
+      isActive: insertPlan.isActive ?? true
+    };
     this.treatmentPlans.set(plan.id, plan);
     return plan;
   }
@@ -310,7 +447,11 @@ export class MemStorage implements IStorage {
     const feedback: Feedback = { 
       ...insertFeedback, 
       id: randomUUID(),
-      createdAt: new Date()
+      createdAt: new Date(),
+      comment: insertFeedback.comment ?? null,
+      mood: insertFeedback.mood ?? null,
+      symptoms: insertFeedback.symptoms ?? null,
+      sideEffects: insertFeedback.sideEffects ?? null
     };
     this.feedbacks.set(feedback.id, feedback);
     return feedback;
@@ -326,7 +467,9 @@ export class MemStorage implements IStorage {
     const notification: Notification = { 
       ...insertNotification, 
       id: randomUUID(),
-      createdAt: new Date()
+      createdAt: new Date(),
+      isRead: insertNotification.isRead ?? false,
+      scheduledFor: insertNotification.scheduledFor ?? null
     };
     this.notifications.set(notification.id, notification);
     return notification;
