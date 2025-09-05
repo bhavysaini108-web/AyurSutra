@@ -1,0 +1,88 @@
+Problem Focus
+The website must streamline therapy scheduling, facilitate patient management, and provide interactive tools that enhance the delivery and documentation of Panchakarma therapies.
+
+Platform Core Functions
+1. Automated Therapy Scheduling
+Develop a dynamic scheduler for both patients and practitioners to create, modify, and view therapy sessions.
+
+Enable logic to prevent scheduling conflicts and ensure sessions adhere to prescribed Panchakarma protocols.
+
+2. Notification System
+Integrate automated, customizable alerts to remind patients of necessary pre-procedure and post-procedure precautions.
+
+Provide options for notifications via in-app, SMS, and email channels.
+
+3. Real-Time Therapy Tracking
+Allow both practitioners and patients to track:
+
+Progress of therapies
+
+Upcoming sessions
+
+Personalized recovery milestones.
+
+4. Visualization & Feedback Tools
+Implement graphs and progress bars to visualize patient improvement and session results.
+
+Incorporate forms for patients to give feedback, report symptoms, and note side effects post each session.
+
+Use feedback to adjust future schedules and recommended precautions dynamically.
+
+Innovation and Usability
+Ensure the platform blends traditional Panchakarma authenticity with the modern efficiency of healthcare IT systems.
+
+User interface should be intuitive, accessible for varying levels of digital literacy, and mobile-responsive.
+
+SIH2025 Compliance & Guidelines
+Team and College Criteria
+Only college-nominated teams (maximum 50 per college, including 5 waitlisted) may submit ideas and prototypes.
+
+Every team must consist of 6 members—including at least one female participant—and all members must belong to the same college.
+
+Team leader receives login credentials post-nomination for idea submission.
+
+Documentation
+Teams should submit:
+
+A unique team name (not resembling college name)
+
+College authorization letter (prescribed format, signed and sealed by Principal/Dean/Director)
+
+Team details (names, genders, contact info, etc.) through the portal.
+
+Submission Process
+Ideas must be submitted against a maximum of 2 problem statements per team.
+
+Upload all required materials by the deadline (30th September 2025), including idea description and documentation in PDF format.
+
+Evaluation and Finale
+Ideas are evaluated for:
+
+Novelty
+
+Complexity
+
+Feasibility
+
+Sustainability
+
+User experience
+
+Shortlisted teams travel to assigned nodal centers for the offline grand finale.
+
+Teams and mentors (up to 2, industry/academia, optional for software edition) will have travel and accommodation managed or reimbursed per policy.
+
+Intellectual Property & Awards
+Intellectual property for selected/winning ideas will be shared between team and the problem-statement-issuing industry/organization, or as mutually agreed.
+
+Prize money is Rs. 1,50,000/- per winning team, distributed per the decision of the problem statement creator.
+
+Contact and Help
+Website should display SIH contact information for queries:
+
+Phone: 011 2958 1239/40/41
+
+Email: sih@aicte-india.org, hackathon@aicte-india.org
+
+Official website: sih.gov.in.
+
